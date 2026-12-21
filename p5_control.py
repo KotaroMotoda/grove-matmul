@@ -1,4 +1,4 @@
-"""From demo/ai, run python p5_control.py. Print JSON to stdout."""
+"""Run python p5_control.py. Print JSON to stdout."""
 import json
 import os
 import platform

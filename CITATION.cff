@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and report the commit you evaluated."
+title: "Timing boundaries in heterogeneous matrix multiplication"
+type: software
+authors:
+  - family-names: Motoda
+    given-names: Kotaro
+repository-code: "https://github.com/KotaroMotoda/grove-matmul"
+license: MIT
+keywords:
+  - matrix-multiplication
+  - benchmarks
+  - numpy
+  - cuda
+  - metal
+  - fpga

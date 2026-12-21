@@ -1,4 +1,4 @@
-// Same dot-product source on CPU and GPU. See deck/SOURCES.md for the test protocol.
+// Same dot-product source on CPU and GPU. See README.md for the test protocol.
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
 #include <time.h>

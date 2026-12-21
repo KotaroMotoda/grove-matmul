@@ -253,7 +253,7 @@ def run_device(target, port_name=""):
             print(f"C / {t} thread(s)   {np.median(values, axis=0)[0]/1000:.3f} µs   n={len(values)}")
     elif target == "GROVE":
         if not port_name:
-            raise ValueError("基板直結のランタイムで PORT を指定してください。保存値への切替は行いません。")
+            raise ValueError("Set PORT on the host connected to the board. No cached result will be substituted.")
         import serial
         with serial.Serial(port_name, 1000000, timeout=5, write_timeout=5) as port:
             port.reset_input_buffer()
