@@ -1,0 +1,99 @@
+{
+  "cpu": "Apple M4",
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "blas": "accelerate",
+  "VECLIB_MAXIMUM_THREADS": 1,
+  "trials": 31,
+  "warmups": 4,
+  "timer": "perf_counter_ns around Python call, preallocated inputs/output",
+  "x_shape": [
+    4000,
+    16
+  ],
+  "w_shape": [
+    16,
+    8
+  ],
+  "out_shape": [
+    4000,
+    8
+  ],
+  "dtype": "float32",
+  "verified_each": 32000,
+  "results": {
+    "matmul": {
+      "samples_ns": [
+        18084,
+        18042,
+        17958,
+        18291,
+        17709,
+        17959,
+        17792,
+        17917,
+        17708,
+        17833,
+        17875,
+        22000,
+        19583,
+        21625,
+        18125,
+        18042,
+        18334,
+        17791,
+        17666,
+        17917,
+        17792,
+        17916,
+        18041,
+        17834,
+        17792,
+        17875,
+        17750,
+        17916,
+        17834,
+        17875,
+        17750
+      ],
+      "median_us": 17.916
+    },
+    "einsum_optimize_false": {
+      "samples_ns": [
+        330542,
+        324333,
+        321459,
+        322209,
+        321542,
+        321791,
+        322125,
+        322125,
+        322167,
+        322125,
+        321875,
+        336333,
+        323750,
+        322459,
+        321917,
+        321958,
+        322875,
+        321583,
+        321459,
+        321917,
+        322500,
+        323708,
+        321958,
+        334416,
+        321625,
+        323958,
+        322417,
+        321458,
+        321417,
+        321667,
+        321708
+      ],
+      "median_us": 322.125
+    }
+  },
+  "cpu_source": "Checked separately with sysctl -n machdep.cpu.brand_string (sandbox reported arm64)"
+}
