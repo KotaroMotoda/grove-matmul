@@ -2,7 +2,11 @@
 
 [English](README.md) · 日本語の実行ガイド
 
-[Colab で開く](https://colab.research.google.com/github/KotaroMotoda/grove-matmul/blob/main/Device.ja.ipynb) → 準備 → 設定でCPU → Bセル。CPUはCコンパイラが必要です。GPUはCUDAとCuPyが使える環境、GROVEは[別途用意する実機](https://github.com/KotaroMotoda/grove-fpga)が必要です。BATCH=1000、FIRST=-6 で32,000出力、先頭−131です。
+[Colab で開く](https://colab.research.google.com/github/KotaroMotoda/grove-matmul/blob/main/Device.ja.ipynb) → **TARGET を選ぶ → 同じセルの左の ▶**。最初は CPU のままで実行できます。初回の実行確認が出たら内容を確認してください。
+
+- CPU・GPU 単体では各試行のグラフ、CPUとGPU では中央値と時間比を表示します。GPUには「ランタイム」→「ランタイムのタイプを変更」→「T4 GPU」が必要です。
+- NumPyの型比較は独立した選択肢です。どのモードも 4,000×16 と 16×8 の行列を掛け、全32,000要素を検算します。
+- [発表用](https://colab.research.google.com/github/KotaroMotoda/grove-matmul/blob/main/Live.ja.ipynb) は GROVE・全機種を選ぶと[外部FPGA](https://github.com/KotaroMotoda/grove-fpga)の受付IDを非表示で入力します。[詳細設定版](https://colab.research.google.com/github/KotaroMotoda/grove-matmul/blob/main/Advanced.ja.ipynb) は入力条件やポートを個別に指定する場合に使います。
 
 ## 同じCPU上の2種類の書き方
 
@@ -34,4 +38,4 @@ cd grove-matmul
 
 ## 同じ行列積で要素型を変更
 
-日本語版のp5セル、または `python dtype_control.py` で再現できます。形状、値、配置、呼び出しを固定し、INT32とFP32を交互に各31回測定。変換と正解照合は計時外です。[Apple M4の記録](results/dtype_control.json)では中央値は300.250 µsと17.625 µsでした。ライブラリやCPUで結果は変わります。今回の整数範囲で各回32,000要素がINT64の参照値と一致しました。
+TARGET の「NumPyの型比較」、または `python dtype_control.py` で再現できます。形状、値、配置、呼び出しを固定し、INT32とFP32を交互に各31回測定。変換と正解照合は計時外です。[Apple M4の記録](results/dtype_control.json)では中央値は300.250 µsと17.625 µsでした。ライブラリやCPUで結果は変わります。今回の整数範囲で各回32,000要素がINT64の参照値と一致しました。
