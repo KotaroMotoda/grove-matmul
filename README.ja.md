@@ -2,7 +2,7 @@
 
 [English](README.md) · 日本語の実行ガイド
 
-[Colab で開く](https://colab.research.google.com/github/KotaroMotoda/grove-matmul/blob/main/Device.ipynb) → 準備 → 設定でCPU → Bセル。CPUはCコンパイラが必要です。GPUはCUDAとCuPyが使える環境、GROVEは[別途用意する実機](https://github.com/KotaroMotoda/grove-fpga)が必要です。BATCH=1000、FIRST=-6 で32,000出力、先頭−131です。
+[Colab で開く](https://colab.research.google.com/github/KotaroMotoda/grove-matmul/blob/main/Device.ja.ipynb) → 準備 → 設定でCPU → Bセル。CPUはCコンパイラが必要です。GPUはCUDAとCuPyが使える環境、GROVEは[別途用意する実機](https://github.com/KotaroMotoda/grove-fpga)が必要です。BATCH=1000、FIRST=-6 で32,000出力、先頭−131です。
 
 ## 同じCPU上の2種類の書き方
 
@@ -31,3 +31,7 @@ cd grove-matmul
 ```
 
 記載のシェルコマンドは macOS・Linux・Windows の WSL 用です。Python の実験では [uv](https://docs.astral.sh/uv/) を使うと依存パッケージを一時環境に用意できます。
+
+## 同じ行列積で要素型を変更
+
+日本語版のp5セル、または `python dtype_control.py` で再現できます。形状、値、配置、呼び出しを固定し、INT32とFP32を交互に各31回測定。変換と正解照合は計時外です。[Apple M4の記録](results/dtype_control.json)では中央値は300.250 µsと17.625 µsでした。ライブラリやCPUで結果は変わります。今回の整数範囲で各回32,000要素がINT64の参照値と一致しました。

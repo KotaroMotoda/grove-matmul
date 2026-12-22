@@ -64,3 +64,9 @@ Keep raw samples and record the CPU model, numerical library, power state and th
 [Report a reproduction](https://github.com/KotaroMotoda/grove-matmul/issues/new?template=reproduction.md) with backend, timer, input shape and dtype, thread count, warmups and all trial times. Results that disagree with the baseline are welcome. Include the commit ID and the exact command so that others can repeat the comparison.
 
 [Contribution guide](CONTRIBUTING.md) · [MIT license](LICENSE) for the original code · [Software citation](CITATION.cff) by Kotaro Motoda
+
+## Matched dtype experiment
+
+[Japanese notebook](https://colab.research.google.com/github/KotaroMotoda/grove-matmul/blob/main/Device.ja.ipynb) · [Raw timings](results/dtype_control.json)
+
+Run `python dtype_control.py` to compare INT32 and FP32 using the same NumPy matmul call, values, shapes and C order. Each path gets four warmups and 31 trials in alternating order, with conversion and output allocation outside the timer. Every trial checks 32,000 values against an INT64 reference. The small integral inputs make the results exactly representable in FP32. The timings include NumPy dispatch and depend on the CPU and library build.
